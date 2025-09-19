@@ -1,0 +1,101 @@
+{
+    "name": "RAG Workflow",
+    "nodes": [
+        {
+            "name": "Node 1",
+            "type": "n8n-nodes-base.webflow",
+            "parameters": {
+                "authentication": "accessToken",
+                "resource": "item",
+                "operation": "get",
+                "siteId": "",
+                "collectionId": "",
+                "live": false,
+                "fieldsUi": {},
+                "itemId": "",
+                "returnAll": false,
+                "limit": 100
+            }
+        },
+        {
+            "name": "Node 2",
+            "type": "n8n-nodes-base.quickbase",
+            "parameters": {
+                "resource": "record",
+                "operation": "get",
+                "tableId": "",
+                "returnAll": true,
+                "limit": 100,
+                "options": {},
+                "recordId": "",
+                "fieldId": "",
+                "versionNumber": 1,
+                "binaryPropertyName": "data",
+                "columns": "",
+                "simple": true,
+                "where": "",
+                "updateKey": "",
+                "mergeFieldId": "",
+                "reportId": ""
+            }
+        },
+        {
+            "name": "Node 3",
+            "type": "n8n-nodes-base.nasa",
+            "parameters": {
+                "resource": "astronomyPictureOfTheDay",
+                "operation": "get",
+                "asteroidId": "",
+                "additionalFields": {},
+                "download": true,
+                "binaryPropertyName": "data",
+                "lat": "",
+                "lon": "",
+                "returnAll": false,
+                "limit": 20
+            }
+        },
+        {
+            "name": "Node 4",
+            "type": "n8n-nodes-base.magento2",
+            "parameters": {
+                "resource": "customer",
+                "operation": "create",
+                "email": "",
+                "firstname": "",
+                "lastname": "",
+                "additionalFields": {},
+                "customerId": "",
+                "firstName": "",
+                "lastName": "",
+                "website_id": "",
+                "updateFields": {},
+                "returnAll": false,
+                "limit": 5,
+                "filterType": "none",
+                "matchType": "anyFilter",
+                "filters": {},
+                "jsonNotice": "",
+                "filterJson": "",
+                "options": {},
+                "orderId": "",
+                "sku": "",
+                "name": "",
+                "attributeSetId": "",
+                "price": 0
+            }
+        },
+        {
+            "name": "Node 5",
+            "type": "n8n-nodes-base.googleFirebaseRealtimeDatabase",
+            "parameters": {
+                "projectId": "",
+                "operation": "create",
+                "path": "",
+                "attributes": ""
+            }
+        }
+    ],
+    "connections": {},
+    "active": false
+}
